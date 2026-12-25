@@ -111,15 +111,15 @@ export function AboutSkillsSection() {
 
               {/* Developer Photo Frame (upload/remove shown only when ENABLE_MEDIA_EDITOR is true) */}
               {(displayPhoto || ENABLE_MEDIA_EDITOR) && (
-                <div className="pixel-frame mt-7 bg-[#130f15] p-4">
+                <div className="pixel-frame mt-7 bg-[#110f16]/90 p-4">
                   <div className="flex flex-col gap-4 sm:flex-row sm:items-center">
-                    <div className="relative h-28 w-28 shrink-0 overflow-hidden border-2 border-[#46323d] bg-[#0b080d]">
+                    <div className="relative h-28 w-28 shrink-0 overflow-hidden rounded-md border border-[#31293b] bg-[#0d0b11] sm:h-32 sm:w-32">
                       {displayPhoto ? (
                         <img
                           src={displayPhoto}
                           alt={`Portrait of ${ABOUT.name}`}
                           referrerPolicy="no-referrer"
-                          className="h-full w-full object-cover object-top"
+                          className="h-full w-full object-cover object-[50%_18%]"
                         />
                       ) : (
                         <div className="flex h-full w-full flex-col items-center justify-center bg-[#18151f] text-center">

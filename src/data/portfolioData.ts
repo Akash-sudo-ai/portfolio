@@ -4,6 +4,7 @@ import redRoomAltImg from '../assets/images/project_red_room_alt_1798221930403.j
 import penamoraMainImg from '../assets/images/project_penamora_1798221932773.jpg';
 import penamoraCombatImg from '../assets/images/project_penamora_combat_1798221931677.jpg';
 import inevitableHeroImg from '../assets/images/project_inevitable_hero_1798221932846.jpg';
+import akashProfileImg from '../assets/images/akash_profile_photo.png';
 
 /**
  * Editable portfolio data store for Akash Anil.
@@ -29,8 +30,8 @@ export const PROFILE = {
   email: 'akashanil2005@gmail.com',
   phone: '+91 96339 15827',
   location: 'India',
-  /** Optional static path/import for your portrait photo (or upload directly in the UI) */
-  profilePhoto: '',
+  /** Portrait photo bundled cleanly via static import for GitHub Pages subpath compatibility */
+  profilePhoto: akashProfileImg,
   socials: {
     linkedin: 'https://linkedin.com/in/akash-anil-ab8823317',
     github: 'https://github.com/Akash-sudo-ai',
