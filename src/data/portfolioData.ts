@@ -10,6 +10,13 @@ import inevitableHeroImg from '../assets/images/project_inevitable_hero_17982219
  * Update URLs, screenshots, video embeds, and project notes here without touching layout components.
  */
 
+/**
+ * Dev-only media editor flag.
+ * Keep `false` when pushing to GitHub Pages so public visitors cannot upload or remove images/videos.
+ * Flip to `true` locally when previewing your own screenshots, gameplay clips, or portrait photo.
+ */
+export const ENABLE_MEDIA_EDITOR = false;
+
 export const PROFILE = {
   name: 'Akash Anil',
   displayName: 'AKASH ANIL',
@@ -657,4 +664,19 @@ export const NAV_LINKS = [
   { id: 'about', label: 'About' },
   { id: 'skills', label: 'Skills' },
   { id: 'contact', label: 'Contact' },
+];
+
+export interface StageCheckpoint {
+  id: string;
+  number: string;
+  label: string;
+}
+
+export const STAGES: StageCheckpoint[] = [
+  { id: 'top', number: '01', label: 'Intro' },
+  { id: 'projects', number: '02', label: 'Worlds' },
+  { id: 'arcade', number: '03', label: 'Arcade' },
+  { id: 'about', number: '04', label: 'About' },
+  { id: 'skills', number: '05', label: 'Skills' },
+  { id: 'contact', number: '06', label: 'Contact' },
 ];

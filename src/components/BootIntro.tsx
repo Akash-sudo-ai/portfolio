@@ -21,62 +21,53 @@ export function BootIntro({ onComplete }: BootIntroProps) {
 
     let pct = 0;
     const interval = window.setInterval(() => {
-      pct = Math.min(100, pct + 14);
+      pct = Math.min(100, pct + 18);
       setProgress(pct);
       if (pct >= 100) {
         window.clearInterval(interval);
         setFading(true);
-        window.setTimeout(onComplete, 260);
+        window.setTimeout(onComplete, 240);
       }
-    }, 85);
+    }, 75);
 
     return () => window.clearInterval(interval);
   }, [onComplete]);
 
   const handleSkip = () => {
     setFading(true);
-    window.setTimeout(onComplete, 160);
+    window.setTimeout(onComplete, 140);
   };
 
   return (
     <div
       role="dialog"
       aria-label="Portfolio loading screen"
-      className={`fixed inset-0 z-50 flex flex-col items-center justify-center bg-[#070508] px-6 transition-opacity duration-250 ${
+      className={`fixed inset-0 z-50 flex flex-col items-center justify-center bg-[#09080c] px-6 transition-opacity duration-200 ${
         fading ? 'pointer-events-none opacity-0' : 'opacity-100'
       }`}
     >
-      <div className="crt-overlay pointer-events-none absolute inset-0" aria-hidden="true" />
-      <div className="relative z-10 w-full max-w-sm text-center">
-        <p className="font-pixel text-[11px] tracking-[0.2em] text-[#a69a9d]">
-          Loading Portfolio
-        </p>
-        <h2 className="font-pixel mt-3 text-2xl tracking-wider text-[#ede6e3] sm:text-3xl">
+      <div className="relative z-10 w-full max-w-xs text-center">
+        <p className="font-mono text-xs text-[#a99ea6]">Loading Portfolio</p>
+        <h2 className="font-display mt-2 text-3xl font-bold tracking-tight text-[#f3eeea]">
           {PROFILE.displayName}
         </h2>
 
-        <div className="pixel-frame mt-8 bg-[#120e14] p-1.5">
-          <div className="flex h-4 gap-1">
-            {Array.from({ length: 12 }).map((_, idx) => {
-              const filled = progress >= ((idx + 1) / 12) * 100;
-              return (
-                <div
-                  key={idx}
-                  className={`flex-1 transition-colors duration-100 ${
-                    filled ? 'bg-[#b52131]' : 'bg-[#211923]'
-                  }`}
-                />
-              );
-            })}
-          </div>
+        <div className="mt-7 h-[2px] w-full overflow-hidden bg-[#231e2a]">
+          <div
+            style={{
+              transformOrigin: 'left center',
+              transform: `scaleX(${progress / 100})`,
+            }}
+            className="h-full w-full bg-gradient-to-r from-[#c82a3b] to-[#d6ad6e] transition-transform duration-100"
+          />
         </div>
 
-        <div className="mt-4 flex items-center justify-between text-xs text-[#a69a9d]">
+        <div className="mt-3.5 flex items-center justify-between text-xs text-[#9c919b]">
           <span className="font-mono tabular-nums">{progress}%</span>
           <button
             type="button"
             onClick={handleSkip}
-            className="font-pixel text-[10px] uppercase tracking-widest text-[#ede6e3] transition-colors hover:text-[#cf2a3c]"
+            className="text-xs font-medium text-[#d8cfd3] transition-colors hover:text-[#d6ad6e]"
           >
             Skip
           </button>

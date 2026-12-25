@@ -52,14 +52,14 @@ export function MediaViewer({
           />
         )}
         <div className="absolute inset-0 flex flex-col items-center justify-center bg-[#09070a]/50 px-6 text-center">
-          <div className="flex h-14 w-14 items-center justify-center border-2 border-[#cf2a3c] bg-[#161018]/90 text-[#f2ebe8]">
-            <Play className="ml-0.5 h-6 w-6" />
+          <div className="flex h-14 w-14 items-center justify-center rounded-full border border-[#d6ad6e]/60 bg-[#110f16]/90 text-[#f3eeea]">
+            <Play className="ml-0.5 h-5 w-5" />
           </div>
-          <p className="font-pixel mt-4 text-xs tracking-wider text-[#f2ebe8]">
+          <p className="font-display mt-4 text-sm font-semibold text-[#f3eeea]">
             {media.label}
           </p>
           {!compact && (
-            <p className="mt-2 max-w-md text-xs leading-relaxed text-[#cbbec0]">
+            <p className="mt-2 max-w-md text-xs leading-relaxed text-[#c4b9c0]">
               {media.caption}
             </p>
           )}
@@ -67,7 +67,7 @@ export function MediaViewer({
             <button
               type="button"
               onClick={onAddVideoClick}
-              className="pixel-btn-primary mt-4 px-4 py-2 font-pixel text-[10px] tracking-wider"
+              className="pixel-btn-primary mt-4 px-4 py-2 text-xs font-semibold"
             >
               Add Gameplay Footage
             </button>

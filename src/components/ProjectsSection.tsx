@@ -8,6 +8,7 @@ import {
   X,
 } from 'lucide-react';
 import {
+  ENABLE_MEDIA_EDITOR,
   PROJECTS,
   type ProjectCategory,
   type ProjectItem,
@@ -21,6 +22,7 @@ import {
 import { retroAudio } from '../utils/retroAudio';
 import { MediaModal } from './MediaModal';
 import { MediaViewer } from './MediaViewer';
+import { StageReveal } from './StageReveal';
 
 const HIDDEN_MEDIA_KEY = 'akash-portfolio-hidden-media';
 
@@ -72,7 +74,7 @@ export function ProjectsSection() {
     Record<string, ProjectMediaItem[]>
   >({});
   const [hiddenMediaIds, setHiddenMediaIds] = useState<string[]>(() =>
-    loadHiddenIds()
+    ENABLE_MEDIA_EDITOR ? loadHiddenIds() : []
   );
   const [managingProject, setManagingProject] = useState<ProjectItem | null>(null);
   const [lightbox, setLightbox] = useState<{
@@ -82,6 +84,7 @@ export function ProjectsSection() {
   const objectUrlsRef = useRef<string[]>([]);
 
   useEffect(() => {
+    if (!ENABLE_MEDIA_EDITOR) return;
     try {
       window.localStorage.setItem(
         HIDDEN_MEDIA_KEY,
@@ -93,6 +96,7 @@ export function ProjectsSection() {
   }, [hiddenMediaIds]);
 
   useEffect(() => {
+    if (!ENABLE_MEDIA_EDITOR) return;
     let active = true;
 
     getAllProjectMedia().then((records) => {
@@ -206,6 +210,12 @@ export function ProjectsSection() {
   };
 
   const getProjectGallery = (project: ProjectItem) => {
+    if (!ENABLE_MEDIA_EDITOR) {
+      return {
+        galleryMedia: project.media,
+        hiddenDefaultCount: 0,
+      };
+    }
     const customItems = customMediaByProject[project.id] ?? [];
     const defaultVisible = project.media.filter(
       (item) => !hiddenMediaIds.includes(item.id)
@@ -220,17 +230,15 @@ export function ProjectsSection() {
   return (
     <section
       id="projects"
-      className="relative border-b-2 border-[#231b25] bg-[#0c090e] py-20 sm:py-28"
+      className="stage-surface-worlds relative py-20 sm:py-28"
     >
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
         {/* Section Header */}
         <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
           <div>
-            <p className="font-mono text-xs tracking-wider text-[#cf2a3c]">
-              Selected Works
-            </p>
+            <p className="font-mono text-xs text-[#d6ad6e]">Selected Work</p>
             <h2
-              className="font-pixel mt-2 text-2xl tracking-wide text-[#f2ebe8] sm:text-4xl"
+              className="font-display mt-2 text-3xl font-bold tracking-tight text-[#f3eeea] sm:text-4xl"
               style={{ textWrap: 'balance' }}
             >
               Worlds I&apos;ve Created
@@ -241,7 +249,7 @@ export function ProjectsSection() {
           <div
             role="tablist"
             aria-label="Filter projects"
-            className="flex flex-wrap gap-1.5 border-2 border-[#2b222d] bg-[#130f15] p-1"
+            className="flex flex-wrap gap-1 rounded-md border border-[#26202e] bg-[#110f16]/90 p-1"
           >
             {FILTER_OPTIONS.map((option) => {
               const active = filter === option.id;
@@ -253,10 +261,10 @@ export function ProjectsSection() {
                   aria-selected={active}
                   onMouseEnter={() => retroAudio.play('hover')}
                   onClick={() => handleFilterChange(option.id)}
-                  className={`shrink-0 whitespace-nowrap px-3 py-1.5 text-xs font-medium tracking-wide transition-colors ${
+                  className={`shrink-0 whitespace-nowrap rounded-sm px-3 py-1.5 text-xs font-medium transition-colors ${
                     active
-                      ? 'bg-[#9e1b29] text-[#f7f1ef]'
-                      : 'text-[#a69a9d] hover:bg-[#1e1721] hover:text-[#ede6e3]'
+                      ? 'bg-[#c82a3b] text-[#fff9f7]'
+                      : 'text-[#a99ea6] hover:bg-[#1c1824] hover:text-[#f3eeea]'
                   }`}
                 >
                   {option.label}
@@ -279,35 +287,39 @@ export function ProjectsSection() {
             const showFullDetails = expandedProject[project.id] ?? idx < 2;
 
             return (
-              <article
-                key={project.id}
-                className="pixel-frame bg-[#120e14] p-5 sm:p-8"
-              >
+              <StageReveal key={project.id}>
+                <article
+                  className={
+                    project.statusKey === 'completed' && idx === 0
+                      ? 'pixel-frame-crimson bg-[#110f16]/90 p-6 sm:p-9'
+                      : 'pixel-frame bg-[#110f16]/88 p-6 sm:p-9'
+                  }
+                >
                 {/* Project Header Meta */}
-                <div className="flex flex-wrap items-baseline justify-between gap-4 border-b border-[#2a202c] pb-5">
+                <div className="flex flex-wrap items-baseline justify-between gap-4 border-b border-[#231e2a] pb-6">
                   <div>
-                    <p className="font-mono text-xs tracking-wide text-[#a69a9d]">
-                      <span>Project {project.number}</span>
-                      <span className="mx-2 text-[#5e4d53]" aria-hidden="true">·</span>
+                    <p className="font-mono text-xs text-[#a99ea6]">
+                      <span className="tabular-nums">Project {project.number}</span>
+                      <span className="mx-2 text-[#5c5162]" aria-hidden="true">·</span>
                       <span
                         className={
                           project.statusKey === 'in-development'
-                            ? 'text-[#d99a4a]'
-                            : 'text-[#cf2a3c]'
+                            ? 'text-[#d6ad6e]'
+                            : 'text-[#e03c4e]'
                         }
                       >
                         {project.statusLabel}
                       </span>
-                      <span className="mx-2 text-[#5e4d53]" aria-hidden="true">·</span>
+                      <span className="mx-2 text-[#5c5162]" aria-hidden="true">·</span>
                       <span>{project.engineOrPlatform}</span>
                     </p>
-                    <h3 className="font-pixel mt-2 text-2xl tracking-wide text-[#f2ebe8] sm:text-3xl">
+                    <h3 className="font-display mt-2 text-2xl font-bold tracking-tight text-[#f3eeea] sm:text-3xl">
                       {project.title}
                     </h3>
-                    <p className="mt-1 text-sm font-medium text-[#cbbec0]">
+                    <p className="mt-1.5 text-sm text-[#c4b9c0]">
                       {project.genre}
-                      <span className="mx-2 text-[#5e4d53]" aria-hidden="true">·</span>
-                      <span className="text-[#9a8e91]">{project.releaseNote}</span>
+                      <span className="mx-2 text-[#5c5162]" aria-hidden="true">·</span>
+                      <span className="text-[#9d929b]">{project.releaseNote}</span>
                     </p>
                   </div>
 
@@ -317,7 +329,7 @@ export function ProjectsSection() {
                     rel="noopener noreferrer"
                     onMouseEnter={() => retroAudio.play('hover')}
                     onClick={() => retroAudio.play('confirm')}
-                    className="pixel-btn-primary inline-flex min-h-[42px] shrink-0 items-center gap-2 whitespace-nowrap px-5 py-2.5 font-pixel text-[11px] tracking-wider"
+                    className="pixel-btn-primary inline-flex min-h-[42px] shrink-0 items-center gap-2 whitespace-nowrap px-5 py-2 text-xs font-semibold"
                   >
                     <span>{project.ctaLabel}</span>
                     <ArrowUpRight className="h-4 w-4" />
@@ -325,32 +337,38 @@ export function ProjectsSection() {
                 </div>
 
                 {/* Main Split Showcase */}
-                <div className="mt-7 grid gap-8 lg:grid-cols-12 lg:items-start">
+                <div className="mt-8 grid gap-8 lg:grid-cols-12 lg:items-start">
                   {/* Visual Media Showcase */}
                   <div className="lg:col-span-7">
-                    <div className="group relative aspect-video overflow-hidden border-2 border-[#352731] bg-[#0a080b]">
+                    <div className="group relative aspect-video overflow-hidden rounded-md border border-[#2c2536] bg-[#0a080d]">
                       {currentMedia ? (
                         <>
                           <MediaViewer
                             media={currentMedia}
-                            onAddVideoClick={() => {
-                              retroAudio.play('open');
-                              setManagingProject(project);
-                            }}
+                            onAddVideoClick={
+                              ENABLE_MEDIA_EDITOR
+                                ? () => {
+                                    retroAudio.play('open');
+                                    setManagingProject(project);
+                                  }
+                                : undefined
+                            }
                           />
 
                           <div className="absolute right-3 bottom-3 flex items-center gap-2">
-                            <button
-                              type="button"
-                              onClick={() =>
-                                handleMediaRemoved(project.id, currentMedia)
-                              }
-                              aria-label={`Remove ${currentMedia.label}`}
-                              className="inline-flex items-center gap-1.5 border border-[#5e3139] bg-[#160b0f]/92 px-2.5 py-1.5 text-[11px] font-medium text-[#f0d8dc] transition-colors hover:border-[#cf2a3c] hover:text-[#ffffff]"
-                            >
-                              <Trash2 className="h-3.5 w-3.5" />
-                              <span>Remove</span>
-                            </button>
+                            {ENABLE_MEDIA_EDITOR && (
+                              <button
+                                type="button"
+                                onClick={() =>
+                                  handleMediaRemoved(project.id, currentMedia)
+                                }
+                                aria-label={`Remove ${currentMedia.label}`}
+                                className="inline-flex items-center gap-1.5 border border-[#5e3139] bg-[#160b0f]/92 px-2.5 py-1.5 text-[11px] font-medium text-[#f0d8dc] transition-colors hover:border-[#cf2a3c] hover:text-[#ffffff]"
+                              >
+                                <Trash2 className="h-3.5 w-3.5" />
+                                <span>Remove</span>
+                              </button>
+                            )}
 
                             {currentMedia.type !== 'video-placeholder' && (
                               <button
@@ -369,10 +387,10 @@ export function ProjectsSection() {
                         </>
                       ) : (
                         <div className="flex h-full flex-col items-center justify-center px-6 text-center">
-                          <p className="font-pixel text-xs tracking-wider text-[#ede6e3]">
+                          <p className="font-display text-sm font-semibold text-[#f3eeea]">
                             No Media Added
                           </p>
-                          <p className="mt-2 max-w-sm text-xs leading-relaxed text-[#9a8e91]">
+                          <p className="mt-2 max-w-sm text-xs leading-relaxed text-[#9c919b]">
                             Add your own screenshots or gameplay footage for{' '}
                             {project.title}, or restore the default visuals.
                           </p>
@@ -383,7 +401,7 @@ export function ProjectsSection() {
                                 retroAudio.play('open');
                                 setManagingProject(project);
                               }}
-                              className="pixel-btn-primary px-4 py-2 font-pixel text-[10px] tracking-wider"
+                              className="pixel-btn-primary px-4 py-2 text-xs font-semibold"
                             >
                               Add Media
                             </button>
@@ -430,10 +448,10 @@ export function ProjectsSection() {
                                 [project.id]: mIdx,
                               }));
                             }}
-                            className={`border px-3 py-1.5 text-xs font-medium transition-colors ${
+                            className={`rounded-sm border px-3 py-1.5 text-xs font-medium transition-colors ${
                               selected
-                                ? 'border-[#cf2a3c] bg-[#2a1318] text-[#f2ebe8]'
-                                : 'border-[#33262f] bg-[#161118] text-[#a69a9d] hover:border-[#5e3844] hover:text-[#ede6e3]'
+                                ? 'border-[#c82a3b]/70 bg-[#2a151c] text-[#f3eeea]'
+                                : 'border-[#26202e] bg-[#15121b] text-[#a99ea6] hover:border-[#463b54] hover:text-[#f3eeea]'
                             }`}
                           >
                             {item.type === 'video' ||
@@ -445,18 +463,20 @@ export function ProjectsSection() {
                         );
                       })}
 
-                      <button
-                        type="button"
-                        onMouseEnter={() => retroAudio.play('hover')}
-                        onClick={() => {
-                          retroAudio.play('open');
-                          setManagingProject(project);
-                        }}
-                        className="inline-flex items-center gap-1.5 border border-dashed border-[#6b4652] bg-[#161118] px-3 py-1.5 text-xs font-medium text-[#ede6e3] transition-colors hover:border-[#cf2a3c] hover:text-[#cf2a3c]"
-                      >
-                        <Plus className="h-3.5 w-3.5" />
-                        <span>Add / Manage Media</span>
-                      </button>
+                      {ENABLE_MEDIA_EDITOR && (
+                        <button
+                          type="button"
+                          onMouseEnter={() => retroAudio.play('hover')}
+                          onClick={() => {
+                            retroAudio.play('open');
+                            setManagingProject(project);
+                          }}
+                          className="inline-flex items-center gap-1.5 border border-dashed border-[#6b4652] bg-[#161118] px-3 py-1.5 text-xs font-medium text-[#ede6e3] transition-colors hover:border-[#cf2a3c] hover:text-[#cf2a3c]"
+                        >
+                          <Plus className="h-3.5 w-3.5" />
+                          <span>Add / Manage Media</span>
+                        </button>
+                      )}
                     </div>
                   </div>
 
@@ -507,17 +527,17 @@ export function ProjectsSection() {
 
                 {/* Expandable Full Systems Breakdown */}
                 {showFullDetails && project.implementedSystems && (
-                  <div className="mt-8 border-t border-[#2a202c] pt-6">
-                    <h4 className="font-pixel text-xs tracking-wider text-[#ded5d2]">
+                  <div className="mt-8 border-t border-[#231e2a] pt-6">
+                    <h4 className="font-display text-sm font-semibold text-[#f3eeea]">
                       Implemented Systems
                     </h4>
                     <ul className="mt-4 grid gap-x-8 gap-y-2.5 sm:grid-cols-2 lg:grid-cols-3">
                       {project.implementedSystems.map((sys, sIdx) => (
                         <li
                           key={sIdx}
-                          className="flex items-start gap-2.5 text-sm text-[#c4b8ba]"
+                          className="flex items-start gap-2.5 text-sm text-[#c4b9c0]"
                         >
-                          <span className="font-mono text-[11px] text-[#cf2a3c] tabular-nums">
+                          <span className="font-mono text-[11px] text-[#e03c4e] tabular-nums">
                             {String(sIdx + 1).padStart(2, '0')}
                           </span>
                           <span>{sys}</span>
@@ -528,23 +548,23 @@ export function ProjectsSection() {
                 )}
 
                 {showFullDetails && project.systemGroups && (
-                  <div className="mt-8 border-t border-[#2a202c] pt-6">
-                    <h4 className="font-pixel text-xs tracking-wider text-[#ded5d2]">
+                  <div className="mt-8 border-t border-[#231e2a] pt-6">
+                    <h4 className="font-display text-sm font-semibold text-[#f3eeea]">
                       Implemented Gameplay Systems (Active Development)
                     </h4>
-                    <div className="mt-5 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+                    <div className="mt-5 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
                       {project.systemGroups.map((group) => (
                         <div
                           key={group.title}
-                          className="border border-[#2b222d] bg-[#161118] p-4"
+                          className="rounded-md border border-[#26202e] bg-[#15121b] p-4"
                         >
-                          <h5 className="font-pixel text-[11px] tracking-wider text-[#cf2a3c]">
+                          <h5 className="font-display text-sm font-semibold text-[#d6ad6e]">
                             {group.title}
                           </h5>
-                          <ul className="mt-3 space-y-1.5 text-sm text-[#c4b8ba]">
+                          <ul className="mt-3 space-y-1.5 text-sm text-[#c4b9c0]">
                             {group.items.map((item) => (
                               <li key={item} className="flex gap-2">
-                                <span aria-hidden="true" className="text-[#7c5d64]">–</span>
+                                <span aria-hidden="true" className="text-[#6d6272]">–</span>
                                 <span>{item}</span>
                               </li>
                             ))}
@@ -554,14 +574,15 @@ export function ProjectsSection() {
                     </div>
                   </div>
                 )}
-              </article>
+                </article>
+              </StageReveal>
             );
           })}
         </div>
       </div>
 
-      {/* Add / Manage Custom Game Media Modal */}
-      {managingProject && (
+      {/* Add / Manage Custom Game Media Modal (dev-only flag) */}
+      {ENABLE_MEDIA_EDITOR && managingProject && (
         <MediaModal
           project={managingProject}
           galleryMedia={getProjectGallery(managingProject).galleryMedia}
@@ -587,26 +608,26 @@ export function ProjectsSection() {
           onClick={closeLightbox}
         >
           <div
-            className="animate-modal-enter pixel-frame-crimson relative w-full max-w-4xl bg-[#110d13] p-4 sm:p-6"
+            className="animate-modal-enter pixel-frame-crimson relative w-full max-w-4xl bg-[#110f16] p-5 sm:p-6"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="flex items-center justify-between gap-4 border-b border-[#2b222d] pb-3">
-              <p className="font-mono text-xs text-[#cf2a3c]">
+            <div className="flex items-center justify-between gap-4 border-b border-[#231e2a] pb-3.5">
+              <p className="font-mono text-xs text-[#d6ad6e]">
                 {lightbox.project.title} · {lightbox.media.label}
               </p>
               <button
                 type="button"
                 aria-label="Close viewer"
                 onClick={closeLightbox}
-                className="inline-flex h-9 w-9 items-center justify-center border border-[#46323d] bg-[#1a131c] text-[#ede6e3] hover:border-[#cf2a3c]"
+                className="inline-flex h-9 w-9 items-center justify-center rounded-md border border-[#31293b] bg-[#18151f] text-[#f3eeea] transition-colors hover:border-[#d6ad6e]/60"
               >
                 <X className="h-4 w-4" />
               </button>
             </div>
-            <div className="mt-4 aspect-video overflow-hidden border border-[#2b222d] bg-[#09070a]">
+            <div className="mt-4 aspect-video overflow-hidden rounded-sm border border-[#26202e] bg-[#09080c]">
               <MediaViewer media={lightbox.media} />
             </div>
-            <p className="mt-3 text-sm text-[#c4b8ba]">{lightbox.media.caption}</p>
+            <p className="mt-3 text-sm text-[#c4b9c0]">{lightbox.media.caption}</p>
           </div>
         </div>
       )}

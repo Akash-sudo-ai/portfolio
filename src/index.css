@@ -1,27 +1,29 @@
 @import "tailwindcss";
 
 @theme {
-  --font-pixel: "Silkscreen", ui-monospace, monospace;
+  --font-display: "Bricolage Grotesque", system-ui, -apple-system, sans-serif;
   --font-sans: "Manrope", system-ui, -apple-system, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, monospace;
 
-  --color-void: #09070a;
-  --color-obsidian: #0f0c11;
-  --color-charcoal: #161218;
-  --color-panel: #1c171f;
-  --color-border-dim: #2b222d;
-  --color-border-strong: #46323d;
-  --color-crimson-deep: #5a121b;
-  --color-crimson: #9e1b29;
-  --color-crimson-bright: #cf2a3c;
-  --color-bone: #ede6e3;
-  --color-muted: #a69a9d;
+  --color-void: #09080c;
+  --color-obsidian: #0d0b11;
+  --color-charcoal: #110f16;
+  --color-panel: #16131c;
+  --color-border-dim: #26202e;
+  --color-border-strong: #3a3145;
+  --color-crimson-deep: #6b1520;
+  --color-crimson: #c82a3b;
+  --color-crimson-bright: #e03c4e;
+  --color-gold: #d6ad6e;
+  --color-gold-deep: #8f6c36;
+  --color-bone: #f3eeea;
+  --color-muted: #a99ea6;
 }
 
 @layer base {
   html {
-    background-color: #09070a;
-    color: #ede6e3;
+    background-color: #09080c;
+    color: #f3eeea;
     font-family: "Manrope", system-ui, -apple-system, sans-serif;
     scroll-padding-top: 84px;
   }
@@ -31,18 +33,23 @@
   }
 
   ::selection {
-    background-color: #9e1b29;
-    color: #f7f1ef;
+    background-color: #c82a3b;
+    color: #fff9f7;
   }
 
   :focus-visible {
-    outline: 2px solid #cf2a3c;
+    outline: 2px solid #d6ad6e;
     outline-offset: 2px;
   }
 }
 
+.font-display {
+  font-family: "Bricolage Grotesque", system-ui, -apple-system, sans-serif;
+}
+
 .font-pixel {
-  font-family: "Silkscreen", ui-monospace, monospace;
+  font-family: "Bricolage Grotesque", system-ui, -apple-system, sans-serif;
+  letter-spacing: -0.015em;
 }
 
 .pixel-art {
@@ -50,119 +57,133 @@
   image-rendering: crisp-edges;
 }
 
-/* Crisp retro CRT scanline overlay — subtle and non-obstructive */
+/* Ultra-subtle CRT sheen reserved for retro pixel canvas strips */
 .crt-overlay {
   background-image: repeating-linear-gradient(
     to bottom,
     rgba(255, 255, 255, 0) 0px,
     rgba(255, 255, 255, 0) 2px,
-    rgba(0, 0, 0, 0.22) 3px,
-    rgba(0, 0, 0, 0.22) 4px
+    rgba(0, 0, 0, 0.16) 3px,
+    rgba(0, 0, 0, 0.16) 4px
   );
-  opacity: 0.28;
+  opacity: 0.12;
 }
 
-/* Classic 16-bit double-bevel frame with hard pixel shadow */
+/* Clean dark studio editorial frames with crisp 1px hairlines */
 .pixel-frame {
-  border: 2px solid #352731;
-  box-shadow:
-    inset 0 0 0 1px rgba(237, 230, 227, 0.05),
-    4px 4px 0 0 #040305;
+  border: 1px solid #26202e;
+  border-radius: 0.5rem;
+  box-shadow: 0 12px 32px -20px rgba(0, 0, 0, 0.72);
 }
 
 .pixel-frame-crimson {
-  border: 2px solid #7e1c28;
-  box-shadow:
-    inset 0 0 0 1px rgba(207, 42, 60, 0.16),
-    4px 4px 0 0 #040305;
+  border: 1px solid #442732;
+  border-radius: 0.5rem;
+  box-shadow: 0 18px 44px -22px rgba(0, 0, 0, 0.82);
 }
 
+/* Crisp studio editorial action buttons */
 .pixel-btn-primary {
-  border: 2px solid #d44252;
-  background-color: #9e1b29;
-  color: #f7f1ef;
-  box-shadow: 0 4px 0 0 #4d0d15, 4px 4px 0 0 #040305;
-  transition: transform 120ms cubic-bezier(0.16, 1, 0.3, 1),
-    background-color 120ms ease,
-    box-shadow 120ms ease;
+  border: 1px solid rgba(240, 128, 138, 0.35);
+  border-radius: 0.375rem;
+  background-color: #c82a3b;
+  color: #fff9f7;
+  transition:
+    background-color 160ms ease,
+    border-color 160ms ease,
+    transform 160ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .pixel-btn-primary:hover {
-  background-color: #b52131;
+  background-color: #d93647;
+  border-color: rgba(243, 238, 234, 0.35);
   transform: translateY(-1px);
-  box-shadow: 0 5px 0 0 #4d0d15, 5px 5px 0 0 #040305;
 }
 
 .pixel-btn-primary:active {
-  transform: translateY(2px);
-  box-shadow: 0 1px 0 0 #4d0d15, 2px 2px 0 0 #040305;
+  transform: translateY(0);
 }
 
 .pixel-btn-secondary {
-  border: 2px solid #44343e;
-  background-color: #161218;
-  color: #ede6e3;
-  box-shadow: 0 4px 0 0 #0a070b, 4px 4px 0 0 #040305;
-  transition: transform 120ms cubic-bezier(0.16, 1, 0.3, 1),
-    border-color 120ms ease,
-    background-color 120ms ease,
-    box-shadow 120ms ease;
+  border: 1px solid #31293b;
+  border-radius: 0.375rem;
+  background-color: rgba(20, 17, 26, 0.9);
+  color: #f3eeea;
+  transition:
+    background-color 160ms ease,
+    border-color 160ms ease,
+    transform 160ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .pixel-btn-secondary:hover {
-  border-color: #9e1b29;
-  background-color: #1f1720;
+  border-color: rgba(214, 173, 110, 0.55);
+  background-color: rgba(30, 25, 38, 0.96);
   transform: translateY(-1px);
-  box-shadow: 0 5px 0 0 #0a070b, 5px 5px 0 0 #040305;
 }
 
 .pixel-btn-secondary:active {
-  transform: translateY(2px);
-  box-shadow: 0 1px 0 0 #0a070b, 2px 2px 0 0 #040305;
+  transform: translateY(0);
 }
 
-/* Subtle section texture grid */
+/* Calm translucent section backdrops letting shifted pixel biomes breathe quietly */
 .pixel-grid-bg {
-  background-image:
-    linear-gradient(to right, rgba(237, 230, 227, 0.03) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(237, 230, 227, 0.03) 1px, transparent 1px);
-  background-size: 32px 32px;
+  background-color: rgba(9, 8, 12, 0.56);
 }
 
-/* Subtle pixel corner notch decoration for game window frames */
+.stage-surface-worlds {
+  background:
+    radial-gradient(ellipse 75% 40% at 50% 0%, rgba(200, 42, 59, 0.06), transparent 65%),
+    rgba(11, 9, 15, 0.54);
+}
+
+.stage-surface-about {
+  background:
+    radial-gradient(ellipse 65% 45% at 15% 20%, rgba(214, 173, 110, 0.045), transparent 60%),
+    rgba(12, 10, 16, 0.54);
+}
+
+.stage-surface-contact {
+  background:
+    radial-gradient(ellipse 80% 55% at 50% 100%, rgba(200, 42, 59, 0.08), transparent 65%),
+    rgba(10, 8, 13, 0.52);
+}
+
+/* Restrained editorial card hover with soft spotlight */
 .pixel-card-hover {
-  transition: transform 160ms cubic-bezier(0.16, 1, 0.3, 1),
-    border-color 160ms ease,
-    background-color 160ms ease,
-    box-shadow 160ms ease;
+  position: relative;
+  overflow: hidden;
+  transition:
+    transform 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 180ms ease,
+    background-color 180ms ease;
+}
+
+.pixel-card-hover::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    240px circle at var(--mx, 50%) var(--my, 0%),
+    rgba(214, 173, 110, 0.075),
+    rgba(200, 42, 59, 0.03) 45%,
+    transparent 75%
+  );
+  opacity: 0;
+  transition: opacity 220ms ease;
+  pointer-events: none;
 }
 
 .pixel-card-hover:hover {
-  border-color: #9e1b29;
-  transform: translate(-2px, -2px);
-  box-shadow:
-    inset 0 0 0 1px rgba(207, 42, 60, 0.14),
-    6px 6px 0 0 #040305;
+  border-color: #463b54;
+  background-color: rgba(22, 19, 28, 0.96);
+  transform: translateY(-2px);
+}
+
+.pixel-card-hover:hover::before {
+  opacity: 1;
 }
 
 /* Animations */
-@keyframes emberFloat {
-  0% {
-    transform: translateY(0) translateX(0);
-    opacity: 0;
-  }
-  15% {
-    opacity: 0.85;
-  }
-  85% {
-    opacity: 0.65;
-  }
-  100% {
-    transform: translateY(-160px) translateX(22px);
-    opacity: 0;
-  }
-}
-
 @keyframes modalEnter {
   from {
     opacity: 0;
@@ -188,17 +209,36 @@
 }
 
 .animate-marquee {
-  animation: marqueeScroll 38s linear infinite;
+  animation: marqueeScroll 42s linear infinite;
 }
 
 .animate-marquee:hover {
   animation-play-state: paused;
 }
 
+.stage-reveal {
+  opacity: 0;
+  transform: translate3d(0, 18px, 0);
+  transition:
+    opacity 420ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 420ms cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+
+.stage-reveal-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
 @media (prefers-reduced-motion: reduce) {
   .animate-marquee,
   .animate-modal-enter {
     animation: none;
+  }
+  .stage-reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
   }
   html {
     scroll-behavior: auto;

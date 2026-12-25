@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { ChevronLeft, ChevronRight, Play, X } from 'lucide-react';
 import { ARCADE_SYSTEMS, type ArcadeSystem } from '../data/portfolioData';
 import { retroAudio } from '../utils/retroAudio';
+import { StageReveal } from './StageReveal';
 import { SystemSchematic } from './SystemSchematic';
 
 type ArcadeFilter = 'all' | 'Red Room' | 'Penamora';
@@ -77,21 +78,19 @@ export function ArcadeSection() {
   return (
     <section
       id="arcade"
-      className="pixel-grid-bg relative border-b-2 border-[#231b25] bg-[#09070a] py-20 sm:py-28"
+      className="pixel-grid-bg relative bg-[#09070f]/30 py-20 sm:py-28"
     >
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
         <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
           <div>
-            <p className="font-mono text-xs tracking-wider text-[#cf2a3c]">
-              Technical Systems
-            </p>
+            <p className="font-mono text-xs text-[#d6ad6e]">Technical Systems</p>
             <h2
-              className="font-pixel mt-2 text-2xl tracking-wide text-[#f2ebe8] sm:text-4xl"
+              className="font-display mt-2 text-3xl font-bold tracking-tight text-[#f3eeea] sm:text-4xl"
               style={{ textWrap: 'balance' }}
             >
               Development Arcade
             </h2>
-            <p className="mt-3 max-w-2xl text-[15px] leading-relaxed text-[#a69a9d]">
+            <p className="mt-3 max-w-2xl text-[15px] leading-relaxed text-[#a99ea6]">
               Select any gameplay system below to inspect how it fits into its
               project, how it works under the hood, and its current development
               status.
@@ -101,7 +100,7 @@ export function ArcadeSection() {
           <div
             role="tablist"
             aria-label="Filter development systems"
-            className="flex shrink-0 gap-1.5 border-2 border-[#2b222d] bg-[#130f15] p-1"
+            className="flex shrink-0 gap-1 rounded-md border border-[#26202e] bg-[#110f16]/90 p-1"
           >
             {FILTERS.map((item) => {
               const active = filter === item.id;
@@ -116,10 +115,10 @@ export function ArcadeSection() {
                     retroAudio.play('select');
                     setFilter(item.id);
                   }}
-                  className={`shrink-0 whitespace-nowrap px-3 py-1.5 text-xs font-medium transition-colors ${
+                  className={`shrink-0 whitespace-nowrap rounded-sm px-3 py-1.5 text-xs font-medium transition-colors ${
                     active
-                      ? 'bg-[#9e1b29] text-[#f7f1ef]'
-                      : 'text-[#a69a9d] hover:bg-[#1e1721] hover:text-[#ede6e3]'
+                      ? 'bg-[#c82a3b] text-[#fff9f7]'
+                      : 'text-[#a99ea6] hover:bg-[#1c1824] hover:text-[#f3eeea]'
                   }`}
                 >
                   {item.label}
@@ -131,54 +130,66 @@ export function ArcadeSection() {
 
         {/* Interactive Selectable Menu Grid */}
         <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {filtered.map((system) => (
-            <button
-              key={system.id}
-              type="button"
-              onMouseEnter={() => retroAudio.play('hover')}
-              onClick={() => openSystem(system.id)}
-              className="pixel-frame pixel-card-hover group flex h-full flex-col bg-[#120e14] p-5 text-left"
-            >
-              {/* Clean unboxed metadata header */}
-              <div className="flex w-full items-center justify-between gap-2 font-mono text-[11px] tracking-wide text-[#9a8e91]">
-                <span className="tabular-nums text-[#cf2a3c]">{system.number}</span>
-                <span>
-                  {system.project} ·{' '}
-                  <span
-                    className={
-                      system.status === 'In Development'
-                        ? 'text-[#d99a4a]'
-                        : 'text-[#c4b8ba]'
-                    }
-                  >
-                    {system.status}
+          {filtered.map((system, idx) => (
+            <StageReveal key={system.id} delayMs={(idx % 3) * 55}>
+              <button
+                type="button"
+                onMouseEnter={() => retroAudio.play('hover')}
+                onMouseMove={(e) => {
+                  const rect = e.currentTarget.getBoundingClientRect();
+                  e.currentTarget.style.setProperty(
+                    '--mx',
+                    `${e.clientX - rect.left}px`
+                  );
+                  e.currentTarget.style.setProperty(
+                    '--my',
+                    `${e.clientY - rect.top}px`
+                  );
+                }}
+                onClick={() => openSystem(system.id)}
+                className="pixel-frame pixel-card-hover group flex h-full w-full flex-col bg-[#110f16]/90 p-5 text-left"
+              >
+                {/* Clean unboxed metadata header */}
+                <div className="relative z-10 flex w-full items-center justify-between gap-2 font-mono text-[11px] text-[#9f949d]">
+                  <span className="tabular-nums text-[#d6ad6e]">{system.number}</span>
+                  <span>
+                    {system.project} ·{' '}
+                    <span
+                      className={
+                        system.status === 'In Development'
+                          ? 'text-[#d6ad6e]'
+                          : 'text-[#ded5d8]'
+                      }
+                    >
+                      {system.status}
+                    </span>
                   </span>
-                </span>
-              </div>
+                </div>
 
-              <h3 className="font-pixel mt-3 text-[15px] leading-snug tracking-wide text-[#f2ebe8] transition-colors group-hover:text-[#cf2a3c]">
-                {system.title}
-              </h3>
+                <h3 className="font-display relative z-10 mt-3 text-lg leading-snug font-semibold tracking-tight text-[#f3eeea] transition-colors group-hover:text-[#d6ad6e]">
+                  {system.title}
+                </h3>
 
-              <p className="mt-2.5 flex-1 text-sm leading-relaxed text-[#a69a9d]">
-                {system.shortDesc}
-              </p>
+                <p className="relative z-10 mt-2 flex-1 text-sm leading-relaxed text-[#a99ea6]">
+                  {system.shortDesc}
+                </p>
 
-              {/* Mini schematic preview */}
-              <div className="mt-5 h-24 w-full overflow-hidden border border-[#2a202c] bg-[#0b080c]">
-                <SystemSchematic kind={system.schematic} />
-              </div>
+                {/* Mini schematic preview */}
+                <div className="relative z-10 mt-5 h-24 w-full overflow-hidden rounded-sm border border-[#26202e] bg-[#0a080d]">
+                  <SystemSchematic kind={system.schematic} />
+                </div>
 
-              <div className="mt-4 flex w-full items-center justify-between font-mono text-xs text-[#ded5d2]">
-                <span className="group-hover:text-[#cf2a3c]">Inspect system</span>
-                <span
-                  aria-hidden="true"
-                  className="transition-transform duration-150 group-hover:translate-x-1"
-                >
-                  ▸
-                </span>
-              </div>
-            </button>
+                <div className="relative z-10 mt-4 flex w-full items-center justify-between font-mono text-xs text-[#dfd6da]">
+                  <span className="group-hover:text-[#d6ad6e]">Inspect system</span>
+                  <span
+                    aria-hidden="true"
+                    className="text-[#c82a3b] transition-transform duration-150 group-hover:translate-x-1 group-hover:text-[#d6ad6e]"
+                  >
+                    →
+                  </span>
+                </div>
+              </button>
+            </StageReveal>
           ))}
         </div>
       </div>
@@ -193,24 +204,24 @@ export function ArcadeSection() {
           onClick={closeModal}
         >
           <div
-            className="animate-modal-enter pixel-frame-crimson relative max-h-[90vh] w-full max-w-4xl overflow-y-auto bg-[#120e14]"
+            className="animate-modal-enter pixel-frame-crimson relative max-h-[90vh] w-full max-w-4xl overflow-y-auto bg-[#110f16]"
             onClick={(e) => e.stopPropagation()}
           >
             {/* Top Bar */}
-            <div className="sticky top-0 z-10 flex items-center justify-between gap-4 border-b-2 border-[#2b222d] bg-[#0e0a10] px-5 py-4 sm:px-7">
+            <div className="sticky top-0 z-10 flex items-center justify-between gap-4 border-b border-[#231e2a] bg-[#0e0c13] px-5 py-4 sm:px-7">
               <div className="min-w-0">
-                <p className="font-mono text-xs text-[#a69a9d]">
-                  <span className="text-[#cf2a3c] tabular-nums">
+                <p className="font-mono text-xs text-[#a99ea6]">
+                  <span className="text-[#d6ad6e] tabular-nums">
                     {selectedSystem.number}
                   </span>
-                  <span className="mx-2 text-[#5e4d53]" aria-hidden="true">·</span>
+                  <span className="mx-2 text-[#5c5162]" aria-hidden="true">·</span>
                   <span>{selectedSystem.project}</span>
-                  <span className="mx-2 text-[#5e4d53]" aria-hidden="true">·</span>
+                  <span className="mx-2 text-[#5c5162]" aria-hidden="true">·</span>
                   <span
                     className={
                       selectedSystem.status === 'In Development'
-                        ? 'text-[#d99a4a]'
-                        : 'text-[#ede6e3]'
+                        ? 'text-[#d6ad6e]'
+                        : 'text-[#f3eeea]'
                     }
                   >
                     {selectedSystem.status}
@@ -218,7 +229,7 @@ export function ArcadeSection() {
                 </p>
                 <h3
                   id="arcade-modal-title"
-                  className="font-pixel mt-1 truncate text-lg tracking-wide text-[#f2ebe8] sm:text-xl"
+                  className="font-display mt-1 truncate text-xl font-bold tracking-tight text-[#f3eeea] sm:text-2xl"
                 >
                   {selectedSystem.title}
                 </h3>
@@ -228,7 +239,7 @@ export function ArcadeSection() {
                 type="button"
                 aria-label="Close system detail"
                 onClick={closeModal}
-                className="inline-flex h-10 w-10 shrink-0 items-center justify-center border-2 border-[#46323d] bg-[#1a131c] text-[#ede6e3] transition-colors hover:border-[#cf2a3c]"
+                className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-md border border-[#31293b] bg-[#18151f] text-[#f3eeea] transition-colors hover:border-[#d6ad6e]/60"
               >
                 <X className="h-5 w-5" />
               </button>
@@ -237,17 +248,17 @@ export function ArcadeSection() {
             <div className="p-5 sm:p-7">
               {/* Visual View Switcher */}
               <div className="flex flex-wrap items-center justify-between gap-3">
-                <div className="flex gap-1.5 border border-[#2b222d] bg-[#0b080d] p-1">
+                <div className="flex gap-1 rounded-md border border-[#26202e] bg-[#0b0910] p-1">
                   <button
                     type="button"
                     onClick={() => {
                       retroAudio.play('select');
                       setVisualMode('schematic');
                     }}
-                    className={`px-3 py-1.5 text-xs font-medium transition-colors ${
+                    className={`rounded-sm px-3 py-1.5 text-xs font-medium transition-colors ${
                       visualMode === 'schematic'
-                        ? 'bg-[#9e1b29] text-[#f7f1ef]'
-                        : 'text-[#a69a9d] hover:text-[#ede6e3]'
+                        ? 'bg-[#c82a3b] text-[#fff9f7]'
+                        : 'text-[#a99ea6] hover:text-[#f3eeea]'
                     }`}
                   >
                     System Diagram
@@ -258,22 +269,22 @@ export function ArcadeSection() {
                       retroAudio.play('select');
                       setVisualMode('preview');
                     }}
-                    className={`px-3 py-1.5 text-xs font-medium transition-colors ${
+                    className={`rounded-sm px-3 py-1.5 text-xs font-medium transition-colors ${
                       visualMode === 'preview'
-                        ? 'bg-[#9e1b29] text-[#f7f1ef]'
-                        : 'text-[#a69a9d] hover:text-[#ede6e3]'
+                        ? 'bg-[#c82a3b] text-[#fff9f7]'
+                        : 'text-[#a99ea6] hover:text-[#f3eeea]'
                     }`}
                   >
                     Screenshot / Video Slot
                   </button>
                 </div>
-                <p className="text-xs text-[#9a8e91]">
+                <p className="text-xs text-[#9c919b]">
                   Use arrow keys or buttons to cycle entries
                 </p>
               </div>
 
               {/* Visual Frame */}
-              <div className="mt-4 overflow-hidden border-2 border-[#2e2431] bg-[#09070a]">
+              <div className="mt-4 overflow-hidden rounded-md border border-[#26202e] bg-[#09080c]">
                 {visualMode === 'schematic' ? (
                   <div className="aspect-[16/7] w-full">
                     <SystemSchematic kind={selectedSystem.schematic} />
@@ -301,21 +312,21 @@ export function ArcadeSection() {
               {/* Copy & Technical Details */}
               <div className="mt-7 grid gap-7 md:grid-cols-12">
                 <div className="md:col-span-5">
-                  <h4 className="font-pixel text-xs tracking-wider text-[#cf2a3c]">
+                  <h4 className="font-display text-sm font-semibold text-[#d6ad6e]">
                     Overview
                   </h4>
-                  <p className="mt-3 text-sm leading-[1.7] text-[#ded5d2]">
+                  <p className="mt-3 text-sm leading-[1.7] text-[#ded5d8]">
                     {selectedSystem.explanation}
                   </p>
                 </div>
                 <div className="md:col-span-7">
-                  <h4 className="font-pixel text-xs tracking-wider text-[#cf2a3c]">
+                  <h4 className="font-display text-sm font-semibold text-[#d6ad6e]">
                     Technical Implementation
                   </h4>
-                  <ul className="mt-3 space-y-2.5 text-sm leading-relaxed text-[#c4b8ba]">
+                  <ul className="mt-3 space-y-2.5 text-sm leading-relaxed text-[#c4b9c0]">
                     {selectedSystem.implementationDetails.map((detail, i) => (
                       <li key={i} className="flex gap-2.5">
-                        <span className="font-mono text-xs text-[#cf2a3c] tabular-nums">
+                        <span className="font-mono text-xs text-[#e03c4e] tabular-nums">
                           {String(i + 1).padStart(2, '0')}
                         </span>
                         <span>{detail}</span>

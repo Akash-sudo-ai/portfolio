@@ -1,9 +1,19 @@
 /**
- * Synthesized 16-bit inspired UI sound effects using Web Audio API.
+ * Synthesized 16-bit inspired UI & blade combat sound effects using Web Audio API.
  * Strictly muted by default; only produces sound once the user enables audio.
  */
 
-type SoundKind = 'hover' | 'select' | 'open' | 'close' | 'confirm' | 'toggle';
+type SoundKind =
+  | 'hover'
+  | 'select'
+  | 'open'
+  | 'close'
+  | 'confirm'
+  | 'toggle'
+  | 'slash1'
+  | 'slash2'
+  | 'slash3'
+  | 'shatter';
 
 class RetroAudioEngine {
   private ctx: AudioContext | null = null;
@@ -72,6 +82,39 @@ class RetroAudioEngine {
     osc.stop(now + duration + 0.01);
   }
 
+  private playNoiseBurst(duration: number, highFreq: number, volume = 0.035): void {
+    const ctx = this.ensureContext();
+    if (!ctx) return;
+
+    const sampleCount = Math.floor(ctx.sampleRate * duration);
+    const buffer = ctx.createBuffer(1, sampleCount, ctx.sampleRate);
+    const data = buffer.getChannelData(0);
+    for (let i = 0; i < sampleCount; i++) {
+      data[i] = (Math.random() * 2 - 1) * (1 - i / sampleCount);
+    }
+
+    const src = ctx.createBufferSource();
+    src.buffer = buffer;
+
+    const filter = ctx.createBiquadFilter();
+    filter.type = 'bandpass';
+    filter.frequency.setValueAtTime(highFreq, ctx.currentTime);
+    filter.frequency.exponentialRampToValueAtTime(
+      Math.max(180, highFreq * 0.25),
+      ctx.currentTime + duration
+    );
+    filter.Q.value = 1.6;
+
+    const gain = ctx.createGain();
+    gain.gain.setValueAtTime(volume, ctx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + duration);
+
+    src.connect(filter);
+    filter.connect(gain);
+    gain.connect(ctx.destination);
+    src.start();
+  }
+
   public play(kind: SoundKind): void {
     if (!this.enabled) return;
 
@@ -96,6 +139,23 @@ class RetroAudioEngine {
         break;
       case 'toggle':
         this.playTone(440, 0.04, 'triangle', 0.022, 587.33);
+        break;
+      case 'slash1':
+        this.playNoiseBurst(0.11, 2200, 0.04);
+        this.playTone(260, 0.075, 'sawtooth', 0.018, 95);
+        break;
+      case 'slash2':
+        this.playNoiseBurst(0.12, 2800, 0.045);
+        this.playTone(320, 0.08, 'sawtooth', 0.02, 120);
+        break;
+      case 'slash3':
+        this.playNoiseBurst(0.18, 1800, 0.06);
+        this.playTone(210, 0.14, 'sawtooth', 0.028, 70);
+        break;
+      case 'shatter':
+        this.playTone(740, 0.06, 'triangle', 0.032, 1240);
+        this.playNoiseBurst(0.12, 3400, 0.035);
+        setTimeout(() => this.playTone(987.77, 0.09, 'square', 0.018, 493), 30);
         break;
     }
   }

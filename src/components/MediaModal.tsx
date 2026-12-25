@@ -155,10 +155,10 @@ export function MediaModal({
         className="animate-modal-enter pixel-frame-crimson max-h-[90vh] w-full max-w-2xl overflow-y-auto bg-[#120e14]"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="sticky top-0 z-10 flex items-center justify-between gap-4 border-b-2 border-[#2b222d] bg-[#0e0a10] px-5 py-4">
+        <div className="sticky top-0 z-10 flex items-center justify-between gap-4 border-b border-[#231e2a] bg-[#0e0c13] px-5 py-4">
           <div>
-            <p className="font-mono text-xs text-[#cf2a3c]">{project.title}</p>
-            <h3 className="font-pixel mt-0.5 text-base tracking-wide text-[#f2ebe8]">
+            <p className="font-mono text-xs text-[#d6ad6e]">{project.title}</p>
+            <h3 className="font-display mt-0.5 text-lg font-bold tracking-tight text-[#f3eeea]">
               Manage Game Media
             </h3>
           </div>
@@ -334,7 +334,7 @@ export function MediaModal({
               <button
                 type="submit"
                 disabled={saving}
-                className="pixel-btn-primary px-5 py-2 font-pixel text-xs tracking-wider disabled:opacity-60"
+                className="pixel-btn-primary px-5 py-2 text-xs font-semibold disabled:opacity-60"
               >
                 {saving ? 'Saving...' : 'Add to Gallery'}
               </button>
@@ -344,7 +344,7 @@ export function MediaModal({
           {/* All Current Gallery Media (Uploaded + Default) with Remove Controls */}
           <div className="mt-7 border-t border-[#2b222d] pt-5">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <h4 className="font-pixel text-[11px] tracking-wider text-[#cbbec0]">
+              <h4 className="font-display text-sm font-semibold text-[#c4b9c0]">
                 Current Gallery Media ({galleryMedia.length})
               </h4>
 
