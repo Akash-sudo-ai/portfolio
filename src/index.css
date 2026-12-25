@@ -1,0 +1,206 @@
+@import "tailwindcss";
+
+@theme {
+  --font-pixel: "Silkscreen", ui-monospace, monospace;
+  --font-sans: "Manrope", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  --color-void: #09070a;
+  --color-obsidian: #0f0c11;
+  --color-charcoal: #161218;
+  --color-panel: #1c171f;
+  --color-border-dim: #2b222d;
+  --color-border-strong: #46323d;
+  --color-crimson-deep: #5a121b;
+  --color-crimson: #9e1b29;
+  --color-crimson-bright: #cf2a3c;
+  --color-bone: #ede6e3;
+  --color-muted: #a69a9d;
+}
+
+@layer base {
+  html {
+    background-color: #09070a;
+    color: #ede6e3;
+    font-family: "Manrope", system-ui, -apple-system, sans-serif;
+    scroll-padding-top: 84px;
+  }
+
+  body {
+    overflow-x: clip;
+  }
+
+  ::selection {
+    background-color: #9e1b29;
+    color: #f7f1ef;
+  }
+
+  :focus-visible {
+    outline: 2px solid #cf2a3c;
+    outline-offset: 2px;
+  }
+}
+
+.font-pixel {
+  font-family: "Silkscreen", ui-monospace, monospace;
+}
+
+.pixel-art {
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+/* Crisp retro CRT scanline overlay — subtle and non-obstructive */
+.crt-overlay {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0) 0px,
+    rgba(255, 255, 255, 0) 2px,
+    rgba(0, 0, 0, 0.22) 3px,
+    rgba(0, 0, 0, 0.22) 4px
+  );
+  opacity: 0.28;
+}
+
+/* Classic 16-bit double-bevel frame with hard pixel shadow */
+.pixel-frame {
+  border: 2px solid #352731;
+  box-shadow:
+    inset 0 0 0 1px rgba(237, 230, 227, 0.05),
+    4px 4px 0 0 #040305;
+}
+
+.pixel-frame-crimson {
+  border: 2px solid #7e1c28;
+  box-shadow:
+    inset 0 0 0 1px rgba(207, 42, 60, 0.16),
+    4px 4px 0 0 #040305;
+}
+
+.pixel-btn-primary {
+  border: 2px solid #d44252;
+  background-color: #9e1b29;
+  color: #f7f1ef;
+  box-shadow: 0 4px 0 0 #4d0d15, 4px 4px 0 0 #040305;
+  transition: transform 120ms cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 120ms ease,
+    box-shadow 120ms ease;
+}
+
+.pixel-btn-primary:hover {
+  background-color: #b52131;
+  transform: translateY(-1px);
+  box-shadow: 0 5px 0 0 #4d0d15, 5px 5px 0 0 #040305;
+}
+
+.pixel-btn-primary:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 0 #4d0d15, 2px 2px 0 0 #040305;
+}
+
+.pixel-btn-secondary {
+  border: 2px solid #44343e;
+  background-color: #161218;
+  color: #ede6e3;
+  box-shadow: 0 4px 0 0 #0a070b, 4px 4px 0 0 #040305;
+  transition: transform 120ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 120ms ease,
+    background-color 120ms ease,
+    box-shadow 120ms ease;
+}
+
+.pixel-btn-secondary:hover {
+  border-color: #9e1b29;
+  background-color: #1f1720;
+  transform: translateY(-1px);
+  box-shadow: 0 5px 0 0 #0a070b, 5px 5px 0 0 #040305;
+}
+
+.pixel-btn-secondary:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 0 #0a070b, 2px 2px 0 0 #040305;
+}
+
+/* Subtle section texture grid */
+.pixel-grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(237, 230, 227, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(237, 230, 227, 0.03) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+/* Subtle pixel corner notch decoration for game window frames */
+.pixel-card-hover {
+  transition: transform 160ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 160ms ease,
+    background-color 160ms ease,
+    box-shadow 160ms ease;
+}
+
+.pixel-card-hover:hover {
+  border-color: #9e1b29;
+  transform: translate(-2px, -2px);
+  box-shadow:
+    inset 0 0 0 1px rgba(207, 42, 60, 0.14),
+    6px 6px 0 0 #040305;
+}
+
+/* Animations */
+@keyframes emberFloat {
+  0% {
+    transform: translateY(0) translateX(0);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.85;
+  }
+  85% {
+    opacity: 0.65;
+  }
+  100% {
+    transform: translateY(-160px) translateX(22px);
+    opacity: 0;
+  }
+}
+
+@keyframes modalEnter {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes marqueeScroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-modal-enter {
+  animation: modalEnter 200ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-marquee {
+  animation: marqueeScroll 38s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee,
+  .animate-modal-enter {
+    animation: none;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
