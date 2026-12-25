@@ -1,87 +1,15 @@
-import { useEffect, useRef, useState, type ChangeEvent } from 'react';
-import { Camera, Trash2 } from 'lucide-react';
+import { useState } from 'react';
 import {
   ABOUT,
   CORE_STRENGTHS,
   EDUCATION,
-  ENABLE_MEDIA_EDITOR,
-  PROFILE,
   SKILL_GROUPS,
 } from '../data/portfolioData';
-import {
-  deleteProfilePhoto,
-  getProfilePhoto,
-  saveProfilePhoto,
-} from '../utils/mediaStore';
 import { retroAudio } from '../utils/retroAudio';
 import { StageReveal } from './StageReveal';
 
 export function AboutSkillsSection() {
   const [selectedSkillGroup, setSelectedSkillGroup] = useState<string>('all');
-  const [customPhotoUrl, setCustomPhotoUrl] = useState<string | null>(null);
-  const [photoError, setPhotoError] = useState('');
-  const photoObjectUrlRef = useRef<string | null>(null);
-
-  useEffect(() => {
-    if (!ENABLE_MEDIA_EDITOR) return;
-    let active = true;
-
-    getProfilePhoto().then((stored) => {
-      if (!active || !stored) return;
-      const url = URL.createObjectURL(stored.blob);
-      photoObjectUrlRef.current = url;
-      setCustomPhotoUrl(url);
-    });
-
-    return () => {
-      active = false;
-      if (photoObjectUrlRef.current) {
-        URL.revokeObjectURL(photoObjectUrlRef.current);
-        photoObjectUrlRef.current = null;
-      }
-    };
-  }, []);
-
-  const handlePhotoUpload = async (e: ChangeEvent<HTMLInputElement>) => {
-    setPhotoError('');
-    const file = e.target.files?.[0];
-    e.target.value = '';
-    if (!file) return;
-
-    if (!file.type.startsWith('image/')) {
-      setPhotoError('Please choose a PNG, JPG, or WebP photo.');
-      return;
-    }
-
-    try {
-      await saveProfilePhoto(file);
-      if (photoObjectUrlRef.current) {
-        URL.revokeObjectURL(photoObjectUrlRef.current);
-      }
-      const nextUrl = URL.createObjectURL(file);
-      photoObjectUrlRef.current = nextUrl;
-      setCustomPhotoUrl(nextUrl);
-      retroAudio.play('confirm');
-    } catch {
-      setPhotoError('Could not save photo in browser storage.');
-    }
-  };
-
-  const handleRemovePhoto = async () => {
-    try {
-      await deleteProfilePhoto();
-      if (photoObjectUrlRef.current) {
-        URL.revokeObjectURL(photoObjectUrlRef.current);
-        photoObjectUrlRef.current = null;
-      }
-      setCustomPhotoUrl(null);
-      retroAudio.play('close');
-    } catch {
-      setPhotoError('Could not remove saved photo.');
-    }
-  };
-
-  const displayPhoto = customPhotoUrl || PROFILE.profilePhoto || '';
 
   const visibleSkillGroups =
     selectedSkillGroup === 'all'
@@ -109,77 +37,8 @@ export function AboutSkillsSection() {
                 {ABOUT.professionalTitle}
               </p>
 
-              {/* Developer Photo Frame (upload/remove shown only when ENABLE_MEDIA_EDITOR is true) */}
-              {(displayPhoto || ENABLE_MEDIA_EDITOR) && (
-                <div className="pixel-frame mt-7 bg-[#110f16]/90 p-4">
-                  <div className="flex flex-col gap-4 sm:flex-row sm:items-center">
-                    <div className="relative h-28 w-28 shrink-0 overflow-hidden rounded-md border border-[#31293b] bg-[#0d0b11] sm:h-32 sm:w-32">
-                      {displayPhoto ? (
-                        <img
-                          src={displayPhoto}
-                          alt={`Portrait of ${ABOUT.name}`}
-                          referrerPolicy="no-referrer"
-                          className="h-full w-full object-cover object-[50%_18%]"
-                        />
-                      ) : (
-                        <div className="flex h-full w-full flex-col items-center justify-center bg-[#18151f] text-center">
-                          <span className="font-display text-2xl font-bold tracking-tight text-[#d6ad6e]">
-                            AA
-                          </span>
-                          <span className="mt-1 font-mono text-[10px] text-[#8f8591]">
-                            No photo
-                          </span>
-                        </div>
-                      )}
-                    </div>
-
-                    <div className="min-w-0 flex-1">
-                      <p className="font-display text-sm font-semibold text-[#f3eeea]">
-                        {ABOUT.name}
-                      </p>
-                      {ENABLE_MEDIA_EDITOR ? (
-                        <>
-                          <p className="mt-1.5 text-xs leading-relaxed text-[#a69a9d]">
-                            Upload your own portrait photo. Saved locally in this browser.
-                          </p>
-                          <div className="mt-3 flex flex-wrap items-center gap-2">
-                            <label className="pixel-btn-secondary inline-flex cursor-pointer items-center gap-1.5 px-3 py-1.5 text-xs font-medium">
-                              <Camera className="h-3.5 w-3.5 text-[#cf2a3c]" />
-                              <span>{displayPhoto ? 'Change Photo' : 'Upload Photo'}</span>
-                              <input
-                                type="file"
-                                accept="image/*"
-                                onChange={handlePhotoUpload}
-                                className="sr-only"
-                              />
-                            </label>
-                            {customPhotoUrl && (
-                              <button
-                                type="button"
-                                onClick={handleRemovePhoto}
-                                aria-label="Remove uploaded photo"
-                                className="inline-flex h-8 w-8 items-center justify-center border border-[#3e2930] bg-[#181014] text-[#cbbec0] transition-colors hover:border-[#cf2a3c] hover:text-[#cf2a3c]"
-                              >
-                                <Trash2 className="h-3.5 w-3.5" />
-                              </button>
-                            )}
-                          </div>
-                          {photoError && (
-                            <p className="mt-2 text-xs text-[#f2b8bf]">{photoError}</p>
-                          )}
-                        </>
-                      ) : (
-                        <p className="mt-1.5 text-xs leading-relaxed text-[#a69a9d]">
-                          Independent Game Developer · {PROFILE.location}
-                        </p>
-                      )}
-                    </div>
-                  </div>
-                </div>
-              )}
-
               {/* Quick Identity Card */}
-              <div className="pixel-frame mt-6 bg-[#110f16]/90 p-5">
+              <div className="pixel-frame mt-7 bg-[#110f16]/90 p-5">
                 <dl className="divide-y divide-[#231e2a] text-sm">
                   <div className="flex items-baseline justify-between gap-4 py-2.5">
                     <dt className="text-[#9a8e91]">Primary Engine</dt>

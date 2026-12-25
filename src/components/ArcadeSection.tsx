@@ -5,12 +5,12 @@ import { retroAudio } from '../utils/retroAudio';
 import { StageReveal } from './StageReveal';
 import { SystemSchematic } from './SystemSchematic';
 
-type ArcadeFilter = 'all' | 'Red Room' | 'Penamora';
+type ArcadeFilter = 'all' | 'Red Room' | 'Project P';
 
 const FILTERS: { id: ArcadeFilter; label: string }[] = [
   { id: 'all', label: 'All Systems' },
   { id: 'Red Room', label: 'Red Room' },
-  { id: 'Penamora', label: 'Penamora' },
+  { id: 'Project P', label: 'Project P' },
 ];
 
 export function ArcadeSection() {

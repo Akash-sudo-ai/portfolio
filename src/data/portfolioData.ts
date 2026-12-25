@@ -25,7 +25,7 @@ export const PROFILE = {
   heroSubtitle: 'Independent Game Developer · Unity Developer · Game Designer',
   heroIntro:
     "I'm an independent game developer passionate about gameplay programming, interactive systems, creative worldbuilding and building memorable gaming experiences.",
-  currentlyBuilding: 'Penamora',
+  currentlyBuilding: 'Project P',
   heroImage: heroCitadelImg,
   email: 'akashanil2005@gmail.com',
   phone: '+91 96339 15827',
@@ -154,9 +154,9 @@ export const PROJECTS: ProjectItem[] = [
     ],
   },
   {
-    id: 'penamora',
+    id: 'project-p',
     number: '02',
-    title: 'Penamora',
+    title: 'Project P',
     statusLabel: 'In Development',
     statusKey: 'in-development',
     genre: '2D Fantasy Metroidvania',
@@ -294,7 +294,7 @@ export interface ArcadeSystem {
   id: string;
   number: string;
   title: string;
-  project: 'Red Room' | 'Penamora';
+  project: 'Red Room' | 'Project P';
   status: string;
   shortDesc: string;
   explanation: string;
@@ -404,11 +404,11 @@ export const ARCADE_SYSTEMS: ArcadeSystem[] = [
     id: 'player-movement-controller',
     number: '06',
     title: 'Player Movement Controller',
-    project: 'Penamora',
+    project: 'Project P',
     status: 'In Development',
     shortDesc: 'Responsive 2D traversal suite with dash, wall physics, rope swinging, zipline, teleport, and pogo.',
     explanation:
-      'Built to make moving through Penamora feel expressive and deliberate. Combines crisp grounded platforming with layered aerial traversal tools unlocked across exploration.',
+      'Built to make moving through Project P feel expressive and deliberate. Combines crisp grounded platforming with layered aerial traversal tools unlocked across exploration.',
     implementationDetails: [
       'Core walk, jump, double jump, ground dash, and aerial dash handling',
       'Wall cling detection and directional wall jump launches',
@@ -416,13 +416,13 @@ export const ARCADE_SYSTEMS: ArcadeSystem[] = [
       'Short-range teleportation and downward attack pogo bounce mechanics',
     ],
     schematic: 'movement',
-    previewCaption: 'Penamora is still in development — gameplay media will be shared once builds are ready.',
+    previewCaption: 'Project P is still in development — gameplay media will be shared once builds are ready.',
   },
   {
     id: 'combat-system',
     number: '07',
     title: 'Combat System',
-    project: 'Penamora',
+    project: 'Project P',
     status: 'In Development',
     shortDesc: 'Three-hit melee combo with upward/downward strikes, tunable timing, hit detection, and knockback.',
     explanation:
@@ -434,13 +434,13 @@ export const ARCADE_SYSTEMS: ArcadeSystem[] = [
       'Configurable knockback impulses giving strikes tactile visual weight',
     ],
     schematic: 'combat',
-    previewCaption: 'Penamora is still in development — combat footage will be shared once builds are ready.',
+    previewCaption: 'Project P is still in development — combat footage will be shared once builds are ready.',
   },
   {
     id: 'enemy-behaviour',
     number: '08',
     title: 'Enemy Behaviour',
-    project: 'Penamora',
+    project: 'Project P',
     status: 'In Development',
     shortDesc: 'Ground and flying enemy templates with varied attack routines and adaptive behaviour concepts.',
     explanation:
@@ -452,13 +452,13 @@ export const ARCADE_SYSTEMS: ArcadeSystem[] = [
       'Ongoing prototyping of adaptive enemy behaviour concepts during development',
     ],
     schematic: 'enemy',
-    previewCaption: 'Penamora is still in development — enemy showcase media will be added later.',
+    previewCaption: 'Project P is still in development — enemy showcase media will be added later.',
   },
   {
     id: 'projectile-systems',
     number: '09',
     title: 'Projectile Systems',
-    project: 'Penamora',
+    project: 'Project P',
     status: 'In Development',
     shortDesc: 'Reusable launcher architecture supporting multiple projectile types and attack patterns.',
     explanation:
@@ -470,13 +470,13 @@ export const ARCADE_SYSTEMS: ArcadeSystem[] = [
       'Built to serve both current enemies and future boss encounter prototypes',
     ],
     schematic: 'projectile',
-    previewCaption: 'Penamora is still in development — projectile showcase media will be added later.',
+    previewCaption: 'Project P is still in development — projectile showcase media will be added later.',
   },
   {
     id: 'status-effects',
     number: '10',
     title: 'Status Effects',
-    project: 'Penamora',
+    project: 'Project P',
     status: 'In Development',
     shortDesc: 'Modular affliction framework covering poison, fire, electricity, shadow, and future effects.',
     explanation:
@@ -488,17 +488,17 @@ export const ARCADE_SYSTEMS: ArcadeSystem[] = [
       'Consistent application flow shared between melee weapons, enemies, and projectiles',
     ],
     schematic: 'status',
-    previewCaption: 'Penamora is still in development — status effect visuals will be shared later.',
+    previewCaption: 'Project P is still in development — status effect visuals will be shared later.',
   },
   {
     id: 'level-design-worldbuilding',
     number: '11',
     title: 'Level Design and Worldbuilding',
-    project: 'Penamora',
+    project: 'Project P',
     status: 'In Development',
     shortDesc: 'Original fantasy lore, biome architecture, progression flow, and interconnected LDtk mapping.',
     explanation:
-      'Connects Penamora’s visual identity with spatial design — planning how biomes, secrets, vertical shortcuts, and ability-gated routes unfold as the player explores.',
+      'Connects Project P’s visual identity with spatial design — planning how biomes, secrets, vertical shortcuts, and ability-gated routes unfold as the player explores.',
     implementationDetails: [
       'Original fantasy worldbuilding guiding architectural tone and biome identity',
       'Map authoring and room layout iteration powered by LDtk',
@@ -506,7 +506,7 @@ export const ARCADE_SYSTEMS: ArcadeSystem[] = [
       'Iterative playtesting to balance readability, risk-reward loops, and exploration flow',
     ],
     schematic: 'leveldesign',
-    previewCaption: 'Penamora is still in development — world and level media will be shared later.',
+    previewCaption: 'Project P is still in development — world and level media will be shared later.',
   },
 ];
 
@@ -591,7 +591,7 @@ export const EDUCATION = {
     },
     {
       period: 'Current Focus',
-      title: 'Penamora — 2D Fantasy Metroidvania',
+      title: 'Project P — 2D Fantasy Metroidvania',
       subtitle: 'In active development',
       detail: 'Expanding player traversal, melee combat, enemy AI, projectiles, status effects, and LDtk world maps.',
     },
