@@ -385,7 +385,7 @@ export function ProjectsSection() {
                             )}
                           </div>
                         </>
-                      ) : (
+                      ) : ENABLE_MEDIA_EDITOR ? (
                         <div className="flex h-full flex-col items-center justify-center px-6 text-center">
                           <p className="font-display text-sm font-semibold text-[#f3eeea]">
                             No Media Added
@@ -420,6 +420,18 @@ export function ProjectsSection() {
                             )}
                           </div>
                         </div>
+                      ) : (
+                        <div className="flex h-full flex-col items-center justify-center bg-[radial-gradient(circle_at_center,rgba(214,173,110,0.06),transparent_65%)] px-6 text-center">
+                          <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#d6ad6e]">
+                            Still in Development
+                          </p>
+                          <p className="font-display mt-3 text-xl font-bold tracking-tight text-[#f3eeea] sm:text-2xl">
+                            {project.title} is in active development
+                          </p>
+                          <p className="mt-2.5 max-w-md text-xs leading-relaxed text-[#a99ea6] sm:text-sm">
+                            The game is still in development. Screenshots and gameplay footage will be shared here as progress continues.
+                          </p>
+                        </div>
                       )}
                     </div>
 
@@ -433,51 +445,53 @@ export function ProjectsSection() {
                     )}
 
                     {/* Gallery Switcher + Manage Media Trigger */}
-                    <div className="mt-4 flex flex-wrap items-center gap-2">
-                      {galleryMedia.map((item, mIdx) => {
-                        const selected = mIdx === mediaIdx;
-                        return (
+                    {(galleryMedia.length > 0 || ENABLE_MEDIA_EDITOR) && (
+                      <div className="mt-4 flex flex-wrap items-center gap-2">
+                        {galleryMedia.map((item, mIdx) => {
+                          const selected = mIdx === mediaIdx;
+                          return (
+                            <button
+                              key={item.id}
+                              type="button"
+                              onMouseEnter={() => retroAudio.play('hover')}
+                              onClick={() => {
+                                retroAudio.play('select');
+                                setSelectedMediaIndex((prev) => ({
+                                  ...prev,
+                                  [project.id]: mIdx,
+                                }));
+                              }}
+                              className={`rounded-sm border px-3 py-1.5 text-xs font-medium transition-colors ${
+                                selected
+                                  ? 'border-[#c82a3b]/70 bg-[#2a151c] text-[#f3eeea]'
+                                  : 'border-[#26202e] bg-[#15121b] text-[#a99ea6] hover:border-[#463b54] hover:text-[#f3eeea]'
+                              }`}
+                            >
+                              {item.type === 'video' ||
+                              item.type === 'video-placeholder'
+                                ? '▶ '
+                                : ''}
+                              {item.label}
+                            </button>
+                          );
+                        })}
+
+                        {ENABLE_MEDIA_EDITOR && (
                           <button
-                            key={item.id}
                             type="button"
                             onMouseEnter={() => retroAudio.play('hover')}
                             onClick={() => {
-                              retroAudio.play('select');
-                              setSelectedMediaIndex((prev) => ({
-                                ...prev,
-                                [project.id]: mIdx,
-                              }));
+                              retroAudio.play('open');
+                              setManagingProject(project);
                             }}
-                            className={`rounded-sm border px-3 py-1.5 text-xs font-medium transition-colors ${
-                              selected
-                                ? 'border-[#c82a3b]/70 bg-[#2a151c] text-[#f3eeea]'
-                                : 'border-[#26202e] bg-[#15121b] text-[#a99ea6] hover:border-[#463b54] hover:text-[#f3eeea]'
-                            }`}
+                            className="inline-flex items-center gap-1.5 border border-dashed border-[#6b4652] bg-[#161118] px-3 py-1.5 text-xs font-medium text-[#ede6e3] transition-colors hover:border-[#cf2a3c] hover:text-[#cf2a3c]"
                           >
-                            {item.type === 'video' ||
-                            item.type === 'video-placeholder'
-                              ? '▶ '
-                              : ''}
-                            {item.label}
+                            <Plus className="h-3.5 w-3.5" />
+                            <span>Add / Manage Media</span>
                           </button>
-                        );
-                      })}
-
-                      {ENABLE_MEDIA_EDITOR && (
-                        <button
-                          type="button"
-                          onMouseEnter={() => retroAudio.play('hover')}
-                          onClick={() => {
-                            retroAudio.play('open');
-                            setManagingProject(project);
-                          }}
-                          className="inline-flex items-center gap-1.5 border border-dashed border-[#6b4652] bg-[#161118] px-3 py-1.5 text-xs font-medium text-[#ede6e3] transition-colors hover:border-[#cf2a3c] hover:text-[#cf2a3c]"
-                        >
-                          <Plus className="h-3.5 w-3.5" />
-                          <span>Add / Manage Media</span>
-                        </button>
-                      )}
-                    </div>
+                        )}
+                      </div>
+                    )}
                   </div>
 
                   {/* Description & Systems Column */}

@@ -83,7 +83,9 @@ export function MediaViewer({
         src={media.src}
         alt={media.alt}
         referrerPolicy="no-referrer"
-        className={`h-full w-full object-cover ${className}`}
+        className={`h-full w-full ${
+          media.fit === 'contain' ? 'bg-[#09080c] object-contain' : 'object-cover'
+        } ${className}`}
       />
     );
   }

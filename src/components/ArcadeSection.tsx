@@ -289,13 +289,13 @@ export function ArcadeSection() {
                   <div className="aspect-[16/7] w-full">
                     <SystemSchematic kind={selectedSystem.schematic} />
                   </div>
-                ) : (
-                  <div className="relative aspect-video w-full">
+                ) : selectedSystem.previewImage ? (
+                  <div className="relative aspect-video w-full bg-[#09080c]">
                     <img
                       src={selectedSystem.previewImage}
                       alt={selectedSystem.previewCaption}
                       referrerPolicy="no-referrer"
-                      className="h-full w-full object-cover opacity-80"
+                      className="h-full w-full object-contain opacity-85"
                     />
                     <div className="absolute inset-0 flex flex-col items-center justify-center bg-[#09070a]/45 px-4 text-center">
                       <div className="flex h-12 w-12 items-center justify-center border-2 border-[#cf2a3c] bg-[#161018]/90 text-[#f2ebe8]">
@@ -305,6 +305,18 @@ export function ArcadeSection() {
                         {selectedSystem.previewCaption}
                       </p>
                     </div>
+                  </div>
+                ) : (
+                  <div className="flex aspect-video w-full flex-col items-center justify-center bg-[radial-gradient(circle_at_center,rgba(214,173,110,0.06),transparent_65%)] px-6 text-center">
+                    <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#d6ad6e]">
+                      Still in Development
+                    </p>
+                    <p className="font-display mt-3 text-lg font-bold tracking-tight text-[#f3eeea] sm:text-xl">
+                      No media published yet
+                    </p>
+                    <p className="mt-2 max-w-md text-xs leading-relaxed text-[#a99ea6] sm:text-sm">
+                      {selectedSystem.previewCaption}
+                    </p>
                   </div>
                 )}
               </div>

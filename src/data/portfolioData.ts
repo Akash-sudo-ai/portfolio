@@ -1,9 +1,9 @@
 import heroCitadelImg from '../assets/images/hero_pixel_citadel_1798221930590.jpg';
-import redRoomMainImg from '../assets/images/project_red_room_1798221930954.jpg';
-import redRoomAltImg from '../assets/images/project_red_room_alt_1798221930403.jpg';
-import penamoraMainImg from '../assets/images/project_penamora_1798221932773.jpg';
-import penamoraCombatImg from '../assets/images/project_penamora_combat_1798221931677.jpg';
-import inevitableHeroImg from '../assets/images/project_inevitable_hero_1798221932846.jpg';
+import redRoomKitchenImg from '../assets/images/red_room_kitchen.png';
+import redRoomCorridorImg from '../assets/images/red_room_corridor.png';
+import redRoomMonitorsImg from '../assets/images/red_room_monitors.png';
+import inevitableHeroDayImg from '../assets/images/inevitable_hero_day.png';
+import inevitableHeroNightImg from '../assets/images/inevitable_hero_night.png';
 import akashProfileImg from '../assets/images/akash_profile_photo.png';
 
 /**
@@ -49,6 +49,7 @@ export interface ProjectMediaItem {
   src?: string;
   videoUrl?: string;
   alt: string;
+  fit?: 'cover' | 'contain';
   isCustom?: boolean;
 }
 
@@ -97,28 +98,39 @@ export const PROJECTS: ProjectItem[] = [
     url: 'https://2b2games.itch.io/', // Editable Red Room itch.io URL
     media: [
       {
-        id: 'rr-1',
-        label: 'Chamber 07',
-        caption: 'Key-and-generator puzzle room bathed in emergency crimson lighting under the 10-minute clock.',
+        id: 'rr-corridor',
+        label: 'The Red Door',
+        caption: 'Circular ceiling lights guiding the eye down a pitch-black corridor straight to the red door.',
         type: 'image',
-        src: redRoomMainImg,
-        alt: 'Pixel-art illustration of Red Room chamber with red overhead emergency light, locked steel door, generator, wall clock, desk journal, and brass key',
+        src: redRoomCorridorImg,
+        fit: 'contain',
+        alt: 'Dark corridor lined with circular recessed ceiling lights leading straight to a stark red door',
       },
       {
-        id: 'rr-2',
-        label: 'Shifting Corridor',
-        caption: 'Interconnected steel doors and control panels reorganized dynamically between runs.',
+        id: 'rr-monitors',
+        label: 'Monitor Room',
+        caption: 'Red-lit surveillance room with exposed ceiling cables and rows of facing displays between locked doors.',
         type: 'image',
-        src: redRoomAltImg,
-        alt: 'Pixel-art illustration of Red Room dark steel corridor lined with vault doors, red lamps, and electrical terminal',
+        src: redRoomMonitorsImg,
+        fit: 'contain',
+        alt: 'Dark tiled room bathed in red overhead fluorescent light with hanging cables and monitors facing away between two white doors',
+      },
+      {
+        id: 'rr-kitchen',
+        label: 'Kitchen Room',
+        caption: 'Quiet green-walled kitchen lit by stark strip lights, holding environmental clues and a glowing oven.',
+        type: 'image',
+        src: redRoomKitchenImg,
+        fit: 'contain',
+        alt: 'Moody green-walled kitchen under bright linear ceiling lights with an open book and fruit on the island counter, glowing oven, and closed white door',
       },
       {
         id: 'rr-video',
-        label: 'Gameplay Reel Slot',
-        caption: 'Replaceable gameplay trailer placeholder. Drop your YouTube embed or MP4 recording in src/data/portfolioData.ts.',
-        type: 'video-placeholder',
-        src: redRoomMainImg,
-        alt: 'Red Room gameplay reel preview placeholder',
+        label: 'Gameplay Video',
+        caption: 'Red Room gameplay footage on YouTube.',
+        type: 'video',
+        videoUrl: 'https://youtu.be/IYPgbjiZUoU?si=lhLx74JLKfQl7Lii',
+        alt: 'Red Room YouTube gameplay video',
       },
     ],
     implementedSystems: [
@@ -156,32 +168,7 @@ export const PROJECTS: ProjectItem[] = [
     note: 'Active development build — core traversal, combat, enemy, and status-effect foundations are implemented while world content, art, and levels continue to evolve.',
     ctaLabel: 'Follow on itch.io',
     url: 'https://2b2games.itch.io/',
-    media: [
-      {
-        id: 'pn-1',
-        label: 'Subterranean Ruins',
-        caption: 'Atmospheric biome study — ancient arches, crimson ivy, and suspended grapple routes.',
-        type: 'image',
-        src: penamoraMainImg,
-        alt: 'Pixel-art 2D Metroidvania scene showing a cloaked wanderer standing before ancient stone temple ruins draped in red ivy and hanging ropes',
-      },
-      {
-        id: 'pn-2',
-        label: 'Combat & Zipline',
-        caption: 'Mid-air slash arc prototype against winged enemies beneath an angled zipline route.',
-        type: 'image',
-        src: penamoraCombatImg,
-        alt: 'Pixel-art 2D action platformer combat scene with cloaked knight slashing a winged shadow creature beneath a zipline',
-      },
-      {
-        id: 'pn-video',
-        label: 'Devlog Clip Slot',
-        caption: 'Replaceable development footage placeholder for movement and combat showcase reels.',
-        type: 'video-placeholder',
-        src: penamoraCombatImg,
-        alt: 'Penamora devlog clip preview placeholder',
-      },
-    ],
+    media: [],
     systemGroups: [
       {
         title: 'Player Movement',
@@ -259,12 +246,22 @@ export const PROJECTS: ProjectItem[] = [
     url: 'https://github.com/Akash-sudo-ai/The_Inevitable_Hero',
     media: [
       {
-        id: 'ih-1',
-        label: 'Placement Chamber',
-        caption: 'Drag-and-drop crates, springs, and traps onto the grid to guide a relentlessly marching hero.',
+        id: 'ih-day',
+        label: 'Daytime Stage',
+        caption: 'Daytime anti-platformer stage with the hero starting out beneath an overhanging obstacle.',
         type: 'image',
-        src: inevitableHeroImg,
-        alt: 'Pixel-art side-scrolling anti-platformer chamber with tiny knight marching toward a doorway while wooden crates, spring pad, and red spikes sit ready',
+        src: inevitableHeroDayImg,
+        fit: 'contain',
+        alt: 'Minimalist daytime 2D platformer stage with a white stick-figure hero, yellow sun, cloud, orange ceiling pillar, and brown platforms',
+      },
+      {
+        id: 'ih-night',
+        label: 'Nighttime Stage',
+        caption: 'Nighttime word-platform stage where the hero tries to cross platforms reading "He cannot stopped."',
+        type: 'image',
+        src: inevitableHeroNightImg,
+        fit: 'contain',
+        alt: 'Minimalist starry night 2D platformer stage with moon, cloud, stick-figure hero saying "I can\'t see!", red ledge, and word platforms reading He, cannot, and stopped.',
       },
     ],
     implementedSystems: [
@@ -303,7 +300,7 @@ export interface ArcadeSystem {
   explanation: string;
   implementationDetails: string[];
   schematic: SchematicKind;
-  previewImage: string;
+  previewImage?: string;
   previewCaption: string;
 }
 
@@ -324,8 +321,8 @@ export const ARCADE_SYSTEMS: ArcadeSystem[] = [
       'Clean scene teardown and state initialization preventing leftover references across loops',
     ],
     schematic: 'timeloop',
-    previewImage: redRoomMainImg,
-    previewCaption: 'Red Room loop countdown environment and reset anchor.',
+    previewImage: redRoomCorridorImg,
+    previewCaption: 'Red Room corridor approaching the central red door.',
   },
   {
     id: 'random-room-swapping',
@@ -343,8 +340,8 @@ export const ARCADE_SYSTEMS: ArcadeSystem[] = [
       'Designed to pair naturally with the ten-minute loop to sustain suspense and replayability',
     ],
     schematic: 'roomswap',
-    previewImage: redRoomAltImg,
-    previewCaption: 'Interconnected vault corridor with dynamically linked doorways.',
+    previewImage: redRoomCorridorImg,
+    previewCaption: 'Interconnected doorways linking rooms across consecutive runs.',
   },
   {
     id: 'puzzle-interaction-systems',
@@ -362,8 +359,8 @@ export const ARCADE_SYSTEMS: ArcadeSystem[] = [
       'Timed bomb defusal sequence tying together knowledge gathered across interconnected rooms',
     ],
     schematic: 'puzzle',
-    previewImage: redRoomMainImg,
-    previewCaption: 'Generator wiring feeding locked chamber access and clue props.',
+    previewImage: redRoomKitchenImg,
+    previewCaption: 'Kitchen environment with interactive props and environmental clues.',
   },
   {
     id: 'inventory-save-systems',
@@ -381,8 +378,8 @@ export const ARCADE_SYSTEMS: ArcadeSystem[] = [
       'Multi-profile save system isolating progress across independent player slots',
     ],
     schematic: 'inventory',
-    previewImage: redRoomMainImg,
-    previewCaption: 'Journal, key items, and desk clue placement in Red Room.',
+    previewImage: redRoomKitchenImg,
+    previewCaption: 'Environmental clues, open book, and interactive objects in Red Room.',
   },
   {
     id: 'lighting-atmosphere',
@@ -400,8 +397,8 @@ export const ARCADE_SYSTEMS: ArcadeSystem[] = [
       'Verified across iterative playtests and final itch.io release builds',
     ],
     schematic: 'lighting',
-    previewImage: redRoomAltImg,
-    previewCaption: 'Directional lamp falloff and shadow separation in corridor tests.',
+    previewImage: redRoomMonitorsImg,
+    previewCaption: 'Overhead red tube lighting and shadow contrast in the monitor room.',
   },
   {
     id: 'player-movement-controller',
@@ -419,8 +416,7 @@ export const ARCADE_SYSTEMS: ArcadeSystem[] = [
       'Short-range teleportation and downward attack pogo bounce mechanics',
     ],
     schematic: 'movement',
-    previewImage: penamoraMainImg,
-    previewCaption: 'Subterranean cavern environment built around rope swings and vertical climbs.',
+    previewCaption: 'Penamora is still in development — gameplay media will be shared once builds are ready.',
   },
   {
     id: 'combat-system',
@@ -438,8 +434,7 @@ export const ARCADE_SYSTEMS: ArcadeSystem[] = [
       'Configurable knockback impulses giving strikes tactile visual weight',
     ],
     schematic: 'combat',
-    previewImage: penamoraCombatImg,
-    previewCaption: 'Mid-air directional slash arc and impact feedback prototype.',
+    previewCaption: 'Penamora is still in development — combat footage will be shared once builds are ready.',
   },
   {
     id: 'enemy-behaviour',
@@ -457,8 +452,7 @@ export const ARCADE_SYSTEMS: ArcadeSystem[] = [
       'Ongoing prototyping of adaptive enemy behaviour concepts during development',
     ],
     schematic: 'enemy',
-    previewImage: penamoraCombatImg,
-    previewCaption: 'Winged aerial enemy engagement within vertical ruin geometry.',
+    previewCaption: 'Penamora is still in development — enemy showcase media will be added later.',
   },
   {
     id: 'projectile-systems',
@@ -476,8 +470,7 @@ export const ARCADE_SYSTEMS: ArcadeSystem[] = [
       'Built to serve both current enemies and future boss encounter prototypes',
     ],
     schematic: 'projectile',
-    previewImage: penamoraCombatImg,
-    previewCaption: 'Ranged threat patterns interacting with dash and pogo spacing.',
+    previewCaption: 'Penamora is still in development — projectile showcase media will be added later.',
   },
   {
     id: 'status-effects',
@@ -495,8 +488,7 @@ export const ARCADE_SYSTEMS: ArcadeSystem[] = [
       'Consistent application flow shared between melee weapons, enemies, and projectiles',
     ],
     schematic: 'status',
-    previewImage: penamoraMainImg,
-    previewCaption: 'Elemental effects built to complement Penamora fantasy biomes.',
+    previewCaption: 'Penamora is still in development — status effect visuals will be shared later.',
   },
   {
     id: 'level-design-worldbuilding',
@@ -514,8 +506,7 @@ export const ARCADE_SYSTEMS: ArcadeSystem[] = [
       'Iterative playtesting to balance readability, risk-reward loops, and exploration flow',
     ],
     schematic: 'leveldesign',
-    previewImage: penamoraMainImg,
-    previewCaption: 'Interconnected cavern chambers planned across biome layers.',
+    previewCaption: 'Penamora is still in development — world and level media will be shared later.',
   },
 ];
 
